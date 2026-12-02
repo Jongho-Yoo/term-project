@@ -24,6 +24,8 @@ def build_models(use_mf: bool):
     CACHE.mkdir(exist_ok=True)
     path = CACHE / ("models_mf.pkl" if use_mf else "models.pkl")
     if path.exists():
+        # the cached models are about 300 MB, so loading takes a while; say so instead of looking frozen
+        print(f"loading trained models from {path.name} (about 300 MB, may take up to a minute) ...", flush=True)
         with open(path, "rb") as f:
             return pickle.load(f)
     download()
@@ -45,9 +47,11 @@ def build_models(use_mf: bool):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mf", action="store_true", help="also load Matrix Factorization")
-    ap.add_argument("--port", type=int, default=7860)
+    # default None: Gradio tries 7860 and moves on to the next free port if it is busy
+    ap.add_argument("--port", type=int, default=None, help="port for the web demo (default: first free port from 7860)")
     args = ap.parse_args()
 
+    print("starting the demo ...", flush=True)
     models, books = build_models(args.mf)
     label = {r.book_id: f"{r.title} - {r.authors}" for r in books.itertuples()}
     book_of = {v: k for k, v in label.items()}
