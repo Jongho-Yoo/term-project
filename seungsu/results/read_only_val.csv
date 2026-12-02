@@ -1,0 +1,9 @@
+model,ranking rule,P@5 (read books),nDCG@5 (user-normalized)
+Popularity,predicted stars,0.7771,0.6294
+ItemKNN,predicted stars,0.8138,0.6994
+ItemKNN,similarity to liked books,0.7669,0.6008
+MF,predicted stars,0.8038,0.6743
+MF,similarity to liked books,0.7596,0.5939
+Content,predicted stars,0.8053,0.6909
+Content,similarity to liked books,0.763,0.6026
+Random,-,0.6837,0.4859
