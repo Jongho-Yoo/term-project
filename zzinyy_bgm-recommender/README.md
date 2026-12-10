@@ -27,7 +27,10 @@ zzinyy_bgm-recommender/
 ---
 
 ## 2. 실행 화면 (데모)
-*(여기에 최종 실행 화면 캡처 이미지를 올려주세요)*
+<img width="1288" height="882" alt="image" src="https://github.com/user-attachments/assets/64fae41d-472e-43c1-b623-838f64f54d9d" />
+<img width="1079" height="433" alt="image" src="https://github.com/user-attachments/assets/c67ea6d0-91e2-4b15-8a27-09948ab60752" />
+
+
 
 ---
 
