@@ -1,62 +1,59 @@
-from PIL import Image, UnidentifiedImageError
-from transformers import pipeline
+import sys
+from PIL import Image
+import torch
+from transformers import CLIPModel, CLIPProcessor
 
-# 영어 보기 문장(CLIP에 전달)과 한국어 분위기 이름(화면에 표시) 대응표
-MOOD_LABELS = {
-    "a calm, peaceful, quiet and relaxing scene": "잔잔함",
-    "an energetic, cheerful, bright and exciting party scene": "신남",
-    "an emotional, nostalgic, warm and sentimental aesthetic scene": "감성",
-    "a grand, epic, majestic and dramatic landscape scene": "웅장함",
+MODEL_ID = "openai/clip-vit-base-patch32"
+
+# 7가지 기본 분위기 및 CLIP 영어 프롬프트 매핑
+MOOD_PROMPTS = {
+    "잔잔함": "a calm, peaceful, serene, minimalist quiet atmosphere",
+    "신남": "an energetic, upbeat, lively, vibrant party atmosphere",
+    "감성": "a warm, nostalgic, sentimental, cozy emotional atmosphere",
+    "웅장함": "a grand, epic, majestic, dramatic cinematic landscape",
+    "몽환적": "a dreamy, surreal, ethereal, liminal neon night atmosphere",
+    "청량함": "a refreshing, bright, breezy, clear summer ocean sky",
+    "우울/쓸쓸함": "a melancholic, lonely, rainy, moody somber atmosphere",
 }
-
-MODEL_NAME = "openai/clip-vit-base-patch32"
 
 
 def load_clip_model():
-    """CLIP 분위기 분류 AI 모델을 불러오는 함수"""
-    try:
-        return pipeline("zero-shot-image-classification", model=MODEL_NAME)
-    except Exception as e:
-        raise RuntimeError(
-            "AI 모델을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요."
-        ) from e
+    """CLIP 모델과 전처리기를 불러오는 함수"""
+    processor = CLIPProcessor.from_pretrained(MODEL_ID)
+    model = CLIPModel.from_pretrained(MODEL_ID)
+    model.eval()
+    return processor, model
 
 
-def analyze_mood(image, classifier):
-    """사진(Pillow 이미지)을 분석해 대표 분위기와 점수 딕셔너리를 돌려주는 함수"""
-    if not isinstance(image, Image.Image):
-        raise ValueError("올바른 이미지 파일이 아닙니다.")
+def analyze_mood(image_input, model_bundle=None):
+    """이미지에서 7가지 분위기 각각의 비율(합계 1.0)을 반환하는 함수"""
+    if isinstance(image_input, (str, bytes)):
+        image = Image.open(image_input).convert("RGB")
+    else:
+        image = image_input.convert("RGB")
 
-    english_labels = list(MOOD_LABELS.keys())
-    results = classifier(image, candidate_labels=english_labels)
+    if model_bundle is None:
+        processor, model = load_clip_model()
+    else:
+        processor, model = model_bundle
 
-    # 영어 결과를 한국어 분위기 이름과 점수(0~1)로 정리
-    scores = {}
-    for item in results:
-        ko_label = MOOD_LABELS[item["label"]]
-        scores[ko_label] = round(item["score"], 4)
+    labels = list(MOOD_PROMPTS.keys())
+    prompts = list(MOOD_PROMPTS.values())
 
-    # 가장 점수가 높은 분위기 1개 찾기
+    inputs = processor(text=prompts, images=image, return_tensors="pt", padding=True)
+    with torch.no_grad():
+        outputs = model(**inputs)
+        probs = outputs.logits_per_image.softmax(dim=1)[0].tolist()
+
+    scores = {label: float(prob) for label, prob in zip(labels, probs)}
     best_mood = max(scores, key=scores.get)
     return best_mood, scores
 
 
 if __name__ == "__main__":
-    import sys
-
     if len(sys.argv) < 2:
-        print("사용법: python mood/clip_mood.py samples/사진이름.jpg")
+        print("사용법: python mood/clip_mood.py <이미지경로>")
         sys.exit(1)
-
-    try:
-        img = Image.open(sys.argv[1]).convert("RGB")
-        model = load_clip_model()
-        top_mood, mood_scores = analyze_mood(img, model)
-        print("대표 분위기:", top_mood)
-        print("분위기별 점수:", mood_scores)
-    except FileNotFoundError:
-        print("오류: 지정한 사진 파일을 찾을 수 없습니다.")
-    except UnidentifiedImageError:
-        print("오류: 이미지 파일이 아니거나 손상된 파일입니다.")
-    except Exception as e:
-        print("오류:", e)
+    mood, result = analyze_mood(sys.argv[1])
+    print("대표 분위기:", mood)
+    print("분위기별 비율:", {k: f"{v*100:.1f}%" for k, v in result.items()})

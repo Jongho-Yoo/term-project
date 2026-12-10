@@ -1,22 +1,530 @@
 {
-  "잔잔함": [
-    {"title": "제목 예시 1", "artist": "가수 예시 1"},
-    {"title": "제목 예시 2", "artist": "가수 예시 2"},
-    {"title": "제목 예시 3", "artist": "가수 예시 3"}
+  "잔잔함_단독": [
+    {
+      "title": "Music for Nine Post Cards - Water Copy",
+      "artist": "Hiroshi Yoshimura"
+    },
+    {
+      "title": "Green",
+      "artist": "Hiroshi Yoshimura"
+    },
+    {
+      "title": "Avril 14th",
+      "artist": "Aphex Twin"
+    },
+    {
+      "title": "Gymnopédie No.1",
+      "artist": "Erik Satie"
+    },
+    {
+      "title": "Clair de Lune",
+      "artist": "Claude Debussy"
+    }
   ],
-  "신남": [
-    {"title": "제목 예시 1", "artist": "가수 예시 1"},
-    {"title": "제목 예시 2", "artist": "가수 예시 2"},
-    {"title": "제목 예시 3", "artist": "가수 예시 3"}
+  "신남_단독": [
+    {
+      "title": "Hajnal",
+      "artist": "Venetian Snares"
+    },
+    {
+      "title": "Cool Struttin'",
+      "artist": "Sonny Clark"
+    },
+    {
+      "title": "Giant Steps",
+      "artist": "John Coltrane Quartet"
+    },
+    {
+      "title": "Champagne Shots",
+      "artist": "Sainté"
+    },
+    {
+      "title": "Two Thousand and Seventeen",
+      "artist": "Four Tet"
+    }
   ],
-  "감성": [
-    {"title": "제목 예시 1", "artist": "가수 예시 1"},
-    {"title": "제목 예시 2", "artist": "가수 예시 2"},
-    {"title": "제목 예시 3", "artist": "가수 예시 3"}
+  "감성_단독": [
+    {
+      "title": "Best Part (feat. H.E.R.)",
+      "artist": "Daniel Caesar"
+    },
+    {
+      "title": "Easy",
+      "artist": "Mac Ayres"
+    },
+    {
+      "title": "Always",
+      "artist": "Daniel Caesar"
+    },
+    {
+      "title": "Aruarian Dance",
+      "artist": "Nujabes"
+    },
+    {
+      "title": "Always Awake",
+      "artist": "Jazzyfact"
+    }
   ],
-  "웅장함": [
-    {"title": "제목 예시 1", "artist": "가수 예시 1"},
-    {"title": "제목 예시 2", "artist": "가수 예시 2"},
-    {"title": "제목 예시 3", "artist": "가수 예시 3"}
+  "웅장함_단독": [
+    {
+      "title": "One Summer's Day (어느 여름날)",
+      "artist": "Joe Hisaishi"
+    },
+    {
+      "title": "Merry-Go-Round of Life (인생의 회전목마)",
+      "artist": "Joe Hisaishi"
+    },
+    {
+      "title": "Symphony No.9 'From the New World' 4th Mov.",
+      "artist": "Antonín Dvořák"
+    },
+    {
+      "title": "The Path of the Wind (바람이 지나가는 길)",
+      "artist": "Joe Hisaishi"
+    },
+    {
+      "title": "Jupiter, the Bringer of Jollity",
+      "artist": "Gustav Holst"
+    }
+  ],
+  "몽환적_단독": [
+    {
+      "title": "Windowlicker",
+      "artist": "Aphex Twin"
+    },
+    {
+      "title": "Backrooms Escape Ambience (Level 0)",
+      "artist": "Liminal Soundscapes"
+    },
+    {
+      "title": "Baby",
+      "artist": "Four Tet"
+    },
+    {
+      "title": "Coyote",
+      "artist": "Dana and Alden"
+    },
+    {
+      "title": "Xtal",
+      "artist": "Aphex Twin"
+    }
+  ],
+  "청량함_단독": [
+    {
+      "title": "Plastic Love",
+      "artist": "Mariya Takeuchi"
+    },
+    {
+      "title": "Ride On Time",
+      "artist": "Tatsuro Yamashita"
+    },
+    {
+      "title": "Stay With Me",
+      "artist": "Miki Matsubara"
+    },
+    {
+      "title": "Remember Summer Days",
+      "artist": "Anri"
+    },
+    {
+      "title": "Fantasy",
+      "artist": "Meiko Nakahara"
+    }
+  ],
+  "우울/쓸쓸함_단독": [
+    {
+      "title": "Almost Blue",
+      "artist": "Chet Baker"
+    },
+    {
+      "title": "Peace Piece",
+      "artist": "Bill Evans"
+    },
+    {
+      "title": "Blue in Green",
+      "artist": "Miles Davis"
+    },
+    {
+      "title": "Heartbreak Anniversary",
+      "artist": "Giveon"
+    },
+    {
+      "title": "Smile",
+      "artist": "Nat King Cole"
+    }
+  ],
+  "감성+잔잔함": [
+    {
+      "title": "Get You (feat. Kali Uchis)",
+      "artist": "Daniel Caesar"
+    },
+    {
+      "title": "Focus",
+      "artist": "H.E.R."
+    },
+    {
+      "title": "Slow Down",
+      "artist": "Mac Ayres"
+    },
+    {
+      "title": "Feather",
+      "artist": "Nujabes"
+    },
+    {
+      "title": "오늘의 밤",
+      "artist": "이정돌"
+    }
+  ],
+  "감성+우울/쓸쓸함": [
+    {
+      "title": "Like I Want You",
+      "artist": "Giveon"
+    },
+    {
+      "title": "Beanie",
+      "artist": "Chezile"
+    },
+    {
+      "title": "My Funny Valentine",
+      "artist": "Chet Baker"
+    },
+    {
+      "title": "Damage",
+      "artist": "H.E.R."
+    },
+    {
+      "title": "하루끝",
+      "artist": "이정돌"
+    }
+  ],
+  "감성+청량함": [
+    {
+      "title": "Sunday Morning",
+      "artist": "Mac Ayres"
+    },
+    {
+      "title": "아까워",
+      "artist": "Jazzyfact"
+    },
+    {
+      "title": "Japanese Denim",
+      "artist": "Daniel Caesar"
+    },
+    {
+      "title": "Luv(sic) pt.3",
+      "artist": "Nujabes"
+    },
+    {
+      "title": "Winter Bear",
+      "artist": "Soft Lipa"
+    }
+  ],
+  "감성+몽환적": [
+    {
+      "title": "Slide",
+      "artist": "H.E.R."
+    },
+    {
+      "title": "404",
+      "artist": "Chezile"
+    },
+    {
+      "title": "Roses",
+      "artist": "Mac Ayres"
+    },
+    {
+      "title": "Counting Stars",
+      "artist": "Nujabes"
+    },
+    {
+      "title": "About Time",
+      "artist": "Soft Lipa"
+    }
+  ],
+  "감성+신남": [
+    {
+      "title": "Smoking Lounge",
+      "artist": "Jazzyfact"
+    },
+    {
+      "title": "Summer",
+      "artist": "Sainté"
+    },
+    {
+      "title": "Calvin's Joint",
+      "artist": "Mac Ayres"
+    },
+    {
+      "title": "Every Kind of Way",
+      "artist": "H.E.R."
+    },
+    {
+      "title": "For Tonight",
+      "artist": "Giveon"
+    }
+  ],
+  "잔잔함+몽환적": [
+    {
+      "title": "Creek",
+      "artist": "Hiroshi Yoshimura"
+    },
+    {
+      "title": "Rhubarb",
+      "artist": "Aphex Twin"
+    },
+    {
+      "title": "Poolrooms Escape (Liminal Ambient)",
+      "artist": "Backrooms OST"
+    },
+    {
+      "title": "Lush",
+      "artist": "Four Tet"
+    },
+    {
+      "title": "Flora",
+      "artist": "Hiroshi Yoshimura"
+    }
+  ],
+  "잔잔함+우울/쓸쓸함": [
+    {
+      "title": "Autumn Leaves",
+      "artist": "Bill Evans"
+    },
+    {
+      "title": "I Fall in Love Too Easily",
+      "artist": "Chet Baker"
+    },
+    {
+      "title": "Nocturne Op.9 No.2",
+      "artist": "Frédéric Chopin"
+    },
+    {
+      "title": "Unforgettable",
+      "artist": "Nat King Cole"
+    },
+    {
+      "title": "Flamenco Sketches",
+      "artist": "Miles Davis"
+    }
+  ],
+  "잔잔함+청량함": [
+    {
+      "title": "Breeze",
+      "artist": "Hiroshi Yoshimura"
+    },
+    {
+      "title": "A Town with an Ocean View (바다가 보이는 마을)",
+      "artist": "Joe Hisaishi"
+    },
+    {
+      "title": "Bay City",
+      "artist": "Junko Yagami"
+    },
+    {
+      "title": "Sweet Love",
+      "artist": "Junko Ohashi"
+    },
+    {
+      "title": "Fly-Day Chinatown",
+      "artist": "Yasuha"
+    }
+  ],
+  "몽환적+신남": [
+    {
+      "title": "Flim",
+      "artist": "Aphex Twin"
+    },
+    {
+      "title": "Looking at Your Pager",
+      "artist": "KH (Four Tet)"
+    },
+    {
+      "title": "Szamár Madár",
+      "artist": "Venetian Snares"
+    },
+    {
+      "title": "Teenage Birdsong",
+      "artist": "Four Tet"
+    },
+    {
+      "title": "Backrooms Level ! (Run For Your Life)",
+      "artist": "Escape Synth"
+    }
+  ],
+  "몽환적+우울/쓸쓸함": [
+    {
+      "title": "Stone in Focus",
+      "artist": "Aphex Twin"
+    },
+    {
+      "title": "It's Just a Burning Memory",
+      "artist": "The Caretaker"
+    },
+    {
+      "title": "Dreamcore Escape",
+      "artist": "Liminal Audio"
+    },
+    {
+      "title": "Alberto Balsalm",
+      "artist": "Aphex Twin"
+    },
+    {
+      "title": "Only Shallow (Instagram BGM Ver.)",
+      "artist": "My Bloody Valentine"
+    }
+  ],
+  "신남+청량함": [
+    {
+      "title": "Sparkle",
+      "artist": "Tatsuro Yamashita"
+    },
+    {
+      "title": "4:00 A.M.",
+      "artist": "Taeko Onuki"
+    },
+    {
+      "title": "Envy",
+      "artist": "Sainté"
+    },
+    {
+      "title": "Dress Down",
+      "artist": "Kaoru Akimoto"
+    },
+    {
+      "title": "Love Space",
+      "artist": "Tatsuro Yamashita"
+    }
+  ],
+  "신남+웅장함": [
+    {
+      "title": "Rossz Csillag Alatt Született",
+      "artist": "Venetian Snares"
+    },
+    {
+      "title": "My Favorite Things",
+      "artist": "John Coltrane Quartet"
+    },
+    {
+      "title": "So What",
+      "artist": "Miles Davis"
+    },
+    {
+      "title": "Winter (Four Seasons) 1st Mov.",
+      "artist": "Antonio Vivaldi"
+    },
+    {
+      "title": "Sonny's Crib",
+      "artist": "Sonny Clark"
+    }
+  ],
+  "웅장함+감성": [
+    {
+      "title": "Princess Mononoke (모노노케 히메)",
+      "artist": "Joe Hisaishi"
+    },
+    {
+      "title": "Reprise (또 다시)",
+      "artist": "Joe Hisaishi"
+    },
+    {
+      "title": "Swan Lake (백조의 호수)",
+      "artist": "Pyotr Ilyich Tchaikovsky"
+    },
+    {
+      "title": "Summer",
+      "artist": "Joe Hisaishi"
+    },
+    {
+      "title": "Canon in D",
+      "artist": "Johann Pachelbel"
+    }
+  ],
+  "웅장함+우울/쓸쓸함": [
+    {
+      "title": "Lacrimosa (Requiem)",
+      "artist": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "title": "Nausicaä Requiem",
+      "artist": "Joe Hisaishi"
+    },
+    {
+      "title": "Adagio for Strings",
+      "artist": "Samuel Barber"
+    },
+    {
+      "title": "Moonlight Sonata 1st Mov.",
+      "artist": "Ludwig van Beethoven"
+    },
+    {
+      "title": "Gnossienne No.1",
+      "artist": "Erik Satie"
+    }
+  ],
+  "청량함+우울/쓸쓸함": [
+    {
+      "title": "L-O-V-E",
+      "artist": "Nat King Cole"
+    },
+    {
+      "title": "Midnight Pretenders",
+      "artist": "Tomoko Aran"
+    },
+    {
+      "title": "Telephone Number",
+      "artist": "Junko Ohashi"
+    },
+    {
+      "title": "After 5 Crash",
+      "artist": "Toshiki Kadomatsu"
+    },
+    {
+      "title": "First Love",
+      "artist": "Utada Hikaru"
+    }
+  ],
+  "우울/쓸쓸함+신남": [
+    {
+      "title": "Blue Train",
+      "artist": "John Coltrane"
+    },
+    {
+      "title": "Waltz for Debby",
+      "artist": "Bill Evans"
+    },
+    {
+      "title": "Autumn Leaves",
+      "artist": "Nat King Cole"
+    },
+    {
+      "title": "A Night in Tunisia",
+      "artist": "Art Blakey & The Jazz Messengers"
+    },
+    {
+      "title": "Take Five",
+      "artist": "The Dave Brubeck Quartet"
+    }
+  ],
+  "잔잔함+신남": [
+    {
+      "title": "Reflection Eternal",
+      "artist": "Nujabes"
+    },
+    {
+      "title": "She Moves",
+      "artist": "Four Tet"
+    },
+    {
+      "title": "Quiet Nights of Quiet Stars",
+      "artist": "Stan Getz & João Gilberto"
+    },
+    {
+      "title": "Wave",
+      "artist": "Antônio Carlos Jobim"
+    },
+    {
+      "title": "Just the Two of Us (Inst. BGM)",
+      "artist": "Grover Washington Jr."
+    }
   ]
 }
